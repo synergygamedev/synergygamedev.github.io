@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Synergy Dev</title>
+<meta name="claude:search" content="Website of a small Roblox game studio that makes games for clients. Shows five Roblox games and one Unity game with screenshots, lists the services, explains how a project runs, and has a form that writes an enquiry email. Red and black.">
+<meta name="description" content="Synergy Dev is a small game studio in Malaysia. We make Roblox games for clients, from the first idea to release, and Unity games on request.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Synergy Dev: Roblox games made for you">
+<meta property="og:description" content="A small game studio in Malaysia. See our games and tell us about yours.">
+<meta property="og:image" content="https://synergygamedev.github.io/eb-cover-party.jpg"><meta property="og:url" content="https://synergygamedev.github.io/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" type="image/png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--black:#0b0b0c;--coal:#161617;--line:#333336;--ink:#f4f2f0;--mute:#b3afab;--red:#c8121b;--soft:#ff6a64}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-stretch:112%;font-weight:700;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.lead{color:var(--mute);max-width:60ch;margin-top:14px;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:2px solid var(--ink);background:none;color:var(--ink);font-weight:600;text-decoration:none;text-align:center;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--black)}
+.btn.w{background:var(--ink);color:var(--black)}.btn.w:hover{background:var(--black);border-color:var(--black);color:var(--ink)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}.btn.r:hover{background:#fff;border-color:#fff;color:var(--black)}
+
+.nav{position:sticky;top:0;z-index:5;background:var(--black);padding:0 max(5vw,18px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:30px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-weight:700;font-stretch:112%;font-size:18px;text-decoration:none;white-space:nowrap}
+.brand img{width:44px;height:44px}
+.nav a.l{text-decoration:none;color:var(--mute);font-size:16px;padding:12px 0}.nav a.l:hover{color:#fff}
+.nav .btn{min-height:44px;padding:6px 18px;font-size:16px}
+
+.hero{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);background:var(--red);min-height:min(660px,calc(100svh - 150px))}
+.hero>div{padding:clamp(40px,5vw,76px) clamp(24px,4vw,64px) clamp(40px,5vw,76px) max(5vw,18px,calc((100vw - 1240px)/2));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(38px,4.7vw,66px);font-weight:800}
+.hero p{font-size:clamp(17px,1.4vw,20px);margin:22px 0 32px;max-width:42ch}
+.hero figure{position:relative;overflow:hidden}
+.hero img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:28% 40%}
+.hero figcaption{position:absolute;right:0;bottom:0;background:var(--black);padding:7px 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+.index{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.index a{display:flex;align-items:center;gap:12px;padding:16px clamp(10px,1.4vw,22px);text-decoration:none;font-size:15px;font-weight:600;line-height:1.25;border-right:1px solid var(--line)}
+.index a:last-child{border:0}.index a:hover{background:var(--coal)}
+.index img{width:44px;height:44px;flex:none}
+
+.game{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+.game:last-child{padding-bottom:0}
+#list{margin-top:clamp(36px,5vw,60px)}
+.game h3{font-size:clamp(25px,2.6vw,34px)}
+.kind{color:var(--soft);font-weight:600;margin:8px 0 16px;font-size:16px}
+.game ul{margin:20px 0 26px;display:grid;gap:10px;color:var(--mute);font-size:16px}
+.game li{padding-left:20px;position:relative}
+.game li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--red)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.pics>button{padding:0;border:0;background:var(--coal);display:block;position:relative;overflow:hidden;aspect-ratio:16/9}
+.pics>button:first-child{grid-column:1/-1}
+.pics img{width:100%;height:100%;object-fit:cover;transition:opacity .15s}
+.pics>button:hover img{opacity:.82}
+
+.serv{background:var(--coal)}
+.serv dl{margin-top:clamp(32px,4vw,52px)}
+.serv dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);gap:8px clamp(20px,3vw,48px);padding:24px 0;border-top:1px solid var(--line)}
+.serv dt{font-weight:700;font-stretch:108%;font-size:21px;line-height:1.25}
+.serv dd{color:var(--mute)}
+.serv dd+dd{font-size:16px}
+.serv dd a{color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(32px,4vw,52px)}
+.steps li{border-top:4px solid var(--red);padding:22px clamp(14px,2vw,28px) 0 0}
+.steps b{display:block;font-size:20px;line-height:1.25;margin-bottom:8px}
+.steps p{color:var(--mute);font-size:16px}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);border-top:1px solid var(--line);padding-top:clamp(56px,8vw,112px);margin-top:clamp(56px,8vw,112px)}
+.logo{width:200px;height:200px;margin-bottom:28px}.about p+p{margin-top:16px}.about .t{color:var(--mute);margin-top:18px;max-width:56ch}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{padding:17px 34px 17px 0;font-weight:600;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:23px;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:28px}
+details p{color:var(--mute);padding:0 34px 20px 0;font-size:16px}
+
+.contact{background:var(--red)}
+.contact .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
+.contact h2{font-size:clamp(34px,4.6vw,58px)}
+.contact .c{margin-top:18px;max-width:40ch}
+.ways{margin-top:28px;display:grid;gap:4px}
+.ways a{font-weight:700;font-size:clamp(18px,1.7vw,22px);text-underline-offset:5px;text-decoration-thickness:2px;padding:8px 0;overflow-wrap:anywhere}
+form{background:var(--black);padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+label{font-weight:600;font-size:16px;display:grid;gap:7px;align-content:start}
+label i{font-style:normal;font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;min-height:48px;background:var(--coal);border:1px solid #77747a;border-radius:0;padding:11px 13px;font-size:16px;font-weight:400}
+textarea{min-height:150px;resize:vertical}
+.full{grid-column:1/-1}
+#msg{min-height:1.5em;font-size:16px;color:var(--mute)}
+#msg.bad{color:var(--soft)}
+
+footer{padding:30px max(5vw,18px);color:var(--mute);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#050506;color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.dt,.db{display:flex;align-items:center;gap:12px;padding:12px max(16px,2vw)}
+.dt b{margin-right:auto}.db p{margin:0 auto;text-align:center;color:var(--mute);font-size:16px}
+#stage{position:relative;overflow:hidden}
+#stage>*{position:absolute;inset:0;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.px{image-rendering:pixelated}
+
+@media(max-width:1000px){.nav a.l{display:none}.index{grid-template-columns:repeat(3,minmax(0,1fr))}.index a:nth-child(3){border-right:0}.index a:nth-child(-n+3){border-bottom:1px solid var(--line)}
+.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps li{padding-right:0}.serv dl div{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.serv dd+dd{grid-column:2}}
+@media(max-width:820px){.hero,.game,.about,.contact .in{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero figure{aspect-ratio:16/10;order:-1}.hero img{object-position:30% 50%}.hero>div{padding:32px 18px 40px}}
+@media(max-width:560px){.index{grid-template-columns:repeat(2,minmax(0,1fr))}.index a{border-bottom:1px solid var(--line);border-right:1px solid var(--line)!important;padding:12px}.index a:nth-child(2n){border-right:0!important}
+.serv dl div{grid-template-columns:minmax(0,1fr)}.serv dd+dd{grid-column:1}form{grid-template-columns:minmax(0,1fr)}.hero .btn,form .btn{width:100%}.db .btn{padding:8px 14px}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pause{position:absolute;left:0;bottom:0;z-index:1;min-height:44px;padding:7px 14px;border:0;background:var(--black);color:var(--ink);font-size:14px;font-weight:600}.pause:hover{background:var(--ink);color:var(--black)}
+@keyframes up{from{transform:translateY(28px);opacity:0}}
+@keyframes open{from{clip-path:inset(0 0 0 100%)}}
+@keyframes zoom{from{transform:scale(1.12)}}
+@keyframes draw{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:no-preference){
+.hero h1,.hero p,.hero .row{animation:up .6s cubic-bezier(.2,.7,.2,1) backwards}.hero p{animation-delay:.1s}.hero .row{animation-delay:.2s}
+.hero figure{animation:open .7s cubic-bezier(.7,0,.2,1) backwards}.hero img{animation:zoom 1.4s cubic-bezier(.2,.7,.2,1) backwards}
+.index img{transition:transform .2s}.index a:hover img{transform:translateY(-4px)}
+.pics>button:hover img{transform:scale(1.03)}.pics img{transition:transform .3s,opacity .15s}
+@supports(animation-timeline:view()){.steps li::before{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 35%}}
+}
+.steps li{border-top:0!important;position:relative}.steps li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--red);transform-origin:left}
+.clip{grid-column:1/-1;position:relative;aspect-ratio:16/9;background:var(--coal)}.clip video{width:100%;height:100%;object-fit:cover}
+.type{background:var(--red);padding-block:clamp(44px,6vw,80px)}
+.type .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px clamp(24px,5vw,80px);align-items:end}
+.type .top p{margin-top:12px;max-width:52ch}
+.type form{all:unset;display:flex;gap:0}.type label{flex:1}
+.type input{background:var(--ink);color:#111;border:0;font-weight:700;font-size:19px;min-height:54px}
+.type .btn{align-self:end;min-height:54px;background:var(--black);border-color:var(--black)}.type .btn:hover{background:#fff;border-color:#fff}
+#wall{width:100%;height:clamp(104px,16vw,212px);display:block;margin-top:clamp(24px,3vw,40px)}
+.solved{display:grid;gap:0;margin-top:clamp(32px,4vw,52px)}
+.solved article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:12px clamp(20px,3vw,48px);padding:30px 0;border-top:1px solid var(--line)}
+.solved h3{font-size:clamp(21px,2vw,26px);line-height:1.2}.solved small{display:block;font:600 16px/1.5 Archivo,Arial,sans-serif;color:var(--soft);margin-top:8px;letter-spacing:0}
+.solved div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(20px,3vw,48px)}.solved b{display:block;margin-bottom:4px}.solved p{color:var(--mute);font-size:16px}
+.get{margin-top:clamp(44px,6vw,80px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:20px clamp(20px,3vw,48px);background:var(--coal);padding:clamp(24px,3.4vw,44px)}
+.get ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(20px,3vw,48px);color:var(--mute);font-size:16px}.get li{border-left:4px solid var(--red);padding-left:14px}.get li b{display:block;color:var(--ink);font-size:17px}
+@media(max-width:820px){.type .top,.solved article,.get{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.solved div,.get ul{grid-template-columns:minmax(0,1fr)}.type .btn{width:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="in">
+<a class="brand" href="#top"><img src="logo-mark.png" alt="" width="44" height="44">Synergy Dev</a>
+<a class="l" href="#games">Games</a><a class="l" href="#services">Services</a><a class="l" href="#process">How it works</a><a class="l" href="#about">About</a>
+<a class="btn r" href="#contact">Contact us</a>
+</div></nav>
+
+<main id="top">
+<header class="hero">
+<div>
+<h1>We make Roblox games for you</h1>
+<p>Synergy Dev is a small game studio in Malaysia. Bring us an idea, or a game that needs work, and we'll build it with you up to release.</p>
+<div class="row"><a class="btn w" href="#contact">Tell us your idea</a><a class="btn" href="#games">See our games</a></div>
+</div>
+<figure><img src="eb-cover.jpg" alt="Painted art of the Emberblade hero holding a burning sword, facing a villain in a tall hat"><canvas id="embers" aria-hidden="true"></canvas><button class="pause" id="calm" type="button" hidden>Pause motion</button><figcaption>Emberblade, our action RPG</figcaption></figure>
+</header>
+<div class="index" id="index"></div>
+
+<section class="band" id="games"><div class="in">
+<h2>Games we've made</h2>
+<p class="lead">Five on Roblox and one in Unity. The Roblox games have a Play button, so you can try our work before you talk to us.</p>
+<div id="list"></div>
+</div></section>
+
+<section class="band type" aria-labelledby="t-h"><div class="in">
+<div class="top"><div><h2 id="t-h">Type a word and watch it build</h2><p>This is the idea behind our game Type It to Cross It, made small enough for a web page.</p></div>
+<form id="t-f"><label for="t-w">Your word<input id="t-w" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Try DRAGON"></label><button class="btn" type="submit">Build it</button></form></div>
+<canvas id="wall" role="img" aria-label="The word SYNERGY built from bricks"></canvas>
+</div></section>
+
+<section class="band serv" id="services"><div class="in">
+<h2>What you can hire us for</h2>
+<p class="lead">Take the whole thing or just the part you're missing. Each service names one of our games where you can see it working.</p>
+<dl>
+<div><dt>A full Roblox game</dt><dd>Design, scripting, map, menus, testing and the store page. You come with the idea and we handle the rest.</dd><dd>See <a href="#eb">Emberblade</a></dd></div>
+<div><dt>Combat and game systems</dt><dd>Weapons, abilities, waves, bosses, classes, quests, crafting and skill trees.</dd><dd>See <a href="#svz">Sheriff vs Zombies</a></dd></div>
+<div><dt>Enemies, bots and NPCs</dt><dd>Characters that chase, flee, follow objectives, or fill empty player slots so a new game never feels dead.</dd><dd>See <a href="#vs">Villain Survival</a></dd></div>
+<div><dt>Multiplayer and saving</dt><dd>Parties, matchmaking, private rooms, duels, leaderboards and player progress that saves.</dd><dd>See <a href="#titc">Type It to Cross It</a></dd></div>
+<div><dt>Learning and brand games</dt><dd>Games that teach a subject or show off a product, with lessons, quizzes and progress for each player.</dd><dd>See <a href="#htc">How To Code</a></dd></div>
+<div><dt>Shops and game passes</dt><dd>Game passes, coin packs, battle passes, cosmetics and daily rewards, set up to follow Roblox's rules.</dd><dd>See <a href="#svz">Sheriff vs Zombies</a></dd></div>
+<div><dt>Fixes and updates</dt><dd>Already have a game? We can fix bugs, make it run better on phones, or add new content.</dd><dd>Send us the game link</dd></div>
+<div><dt>Unity games</dt><dd>Roblox is our main work. If your project fits Unity better, such as an Android game, we can make that too.</dd><dd>See <a href="#slime">Slimecast</a></dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="solved"><div class="in">
+<h2>Problems we've already solved</h2>
+<p class="lead">Making a game work is mostly fixing what goes wrong. Here are three from our own games.</p>
+<div class="solved">
+<article><h3>New games have empty servers<small>Villain Survival</small></h3><div><p><b>The problem</b>The game needs one villain and a group of survivors. With only one or two players online, there's no match to play.</p><p><b>What we did</b>We built a computer villain and survivor bots that run away, do the objectives and head for the exits. One person can now play a full match.</p></div></article>
+<article><h3>Boss fights turn into button mashing<small>Emberblade</small></h3><div><p><b>The problem</b>Once players learn the attacks, a boss is only a long health bar.</p><p><b>What we did</b>Twice in each fight the boss changes the rules, such as repeating a tune on bells or putting out lamps. Do it well and the boss is left open to attack.</p></div></article>
+<article><h3>Players writing real code is risky<small>How To Code</small></h3><div><p><b>The problem</b>The whole game is about running code that players type, which could break it for everyone.</p><p><b>What we did</b>Each player's code runs in a closed area that only allows safe commands, and the server checks every lesson step by step.</p></div></article>
+</div></div></section>
+
+<section class="band" id="process" style="padding-top:0"><div class="in">
+<h2>How a project runs</h2>
+<ol class="steps">
+<li><b>You send the idea</b><p>A few lines are enough. Games you like and a rough budget help us a lot.</p></li>
+<li><b>We send a quote</b><p>We ask questions, then write down what's included, the price and the dates. Work starts once you agree.</p></li>
+<li><b>You play an early version</b><p>We build the main part of the game first, so you can check it's fun before we add more.</p></li>
+<li><b>We build the rest</b><p>You get regular updates and test builds, and tell us what to change as we go.</p></li>
+<li><b>We release it</b><p>We test on PC and phone, set up the game page and publish it to your Roblox account or group.</p></li>
+</ol>
+<div class="get"><h3 style="font-size:clamp(23px,2.4vw,30px)">What you have at the end</h3><ul>
+<li><b>The game, on your account</b>Published to your own Roblox account or group.</li>
+<li><b>All the files</b>The full Roblox Studio place, with every script and map.</li>
+<li><b>The game page</b>Icon, pictures and description, ready for players.</li>
+<li><b>A short guide</b>How to change prices, settings and text yourself.</li></ul></div>
+
+<div class="about" id="about">
+<div><img class="logo" src="logo-full.png" alt="Synergy logo: four red blades circling above the name" width="200" height="200" loading="lazy"><h2>About us</h2>
+<p class="t">We're a small team, so you talk to the people who are building your game. We work online with clients anywhere, in English or Malay.</p>
+<p class="t">We make our own games as well. That means we've already dealt with the parts that usually go wrong: saves, laggy phones, empty servers, and players who leave in the first minute.</p>
+<p class="t">Tools we use: Roblox Studio, Luau, Unity, C# and Blender.</p></div>
+<div>
+<details open><summary>How much does a game cost?</summary><p>It depends on the size. One system costs far less than a full multiplayer game. Send us the idea and we'll reply with a price before you commit to anything.</p></details>
+<details><summary>How long does it take?</summary><p>A single system is quick, and a full game takes much longer. The dates are in your quote, and we'll tell you early if anything changes.</p></details>
+<details><summary>Can you work on a game I already have?</summary><p>Yes. We'll need edit access in Roblox Studio, and we'll look through the game first so the quote is realistic.</p></details>
+<details><summary>Who owns the finished game?</summary><p>You do. It goes on your Roblox account or group, and you get the full place file with the scripts.</p></details>
+<details><summary>I only have a rough idea. Is that okay?</summary><p>Yes. We'll help you turn it into a simple plan, and suggest what to build first and what can wait.</p></details>
+<details><summary>What happens after release?</summary><p>New games always need small fixes once real players arrive. Tell us if you want updates after release and we'll add them to the quote.</p></details>
+<details><summary>Can you promise my game will be popular?</summary><p>No, and nobody honestly can. We can promise a finished game that works well, and advice on what to improve once people are playing.</p></details>
+</div></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+<div><h2>Tell us about your game</h2>
+<p class="c">Fill in the form and it writes the email for you. You can also write to us directly.</p><p class="c"><b>We're taking new projects now.</b></p>
+<div class="ways" id="ways"><a href="mailto:synergydev00@gmail.com">synergydev00@gmail.com</a></div></div>
+<form id="brief" novalidate>
+<label for="f-name">Your name<input id="f-name" autocomplete="name"></label>
+<label for="f-type">What do you need?<select id="f-type"><option>A full Roblox game</option><option>One or more game systems</option><option>Fixes or updates to my game</option><option>A learning or brand game</option><option>A Unity game</option><option>Not sure yet</option></select></label>
+<label class="full" for="f-idea">Your idea<textarea id="f-idea" placeholder="What happens in the game? Which games is it like?"></textarea></label>
+<label for="f-budget"><span>Budget <i>(optional)</i></span><input id="f-budget"></label>
+<label for="f-date"><span>When do you need it? <i>(optional)</i></span><input id="f-date"></label>
+<div class="full row"><button class="btn r" type="submit">Open in Gmail</button><button class="btn" type="button" id="app">Open my email app</button><button class="btn" type="button" id="copy">Copy the message</button></div>
+<p class="full" id="msg" role="status">Nothing is sent until you press send in your own email. This page doesn't save what you type.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="in"><span>Synergy Dev, Malaysia. Updated December 2026.</span><span>Not affiliated with or endorsed by Roblox Corporation.</span></div></footer>
+
+<dialog id="view" aria-label="Pictures">
+<div class="dt"><b id="v-name"></b><span id="v-n"></span><button class="btn" id="v-x">Close</button></div>
+<div id="stage"></div>
+<div class="db"><button class="btn" id="v-p">Back</button><p id="v-c"></p><button class="btn" id="v-f">Next</button></div>
+</dialog>
+
+<script>
+{
+// Add your links here and they appear in the Contact section. Leave '' to hide.
+const LINKS={'Join our Discord':'','Our Roblox group':''};
+const MAIL='synergydev00@gmail.com';
+const GAMES=[
+{id:'eb',name:'Emberblade',kind:'Action RPG, solo or up to 4 players',place:121219415402110,
+ hook:'A story game with fast sword and magic combat. Wake from a strange dream, take up a burning blade and find out who is calling you. Playable now and still being updated.',
+ built:['3 weapon types, 22 weapons, 10 spells and 6 power-up forms','8 bosses that change the rules halfway through the fight','Story, boss, wave and endless modes, alone or in a party','Skill trees, weapon forge, daily quests and saved progress','Separate controls for PC, phone and controller'],
+ pics:[['eb-weapons.mp4','Weapons and power-up forms in a fight'],['eb-twin','Twin blade combo in wave mode'],['eb-isolde','Boss: Captain Isolde'],['eb-cover-party','Key art: sword, shield and wand heroes'],['eb-hero','The hero with the Emberheart blade'],['eb-thunder','Thunder spell'],['eb-drive','Twin Fang form'],['eb-bellking','Boss: Bell King'],['eb-lamplighter','Boss: the Lamplighter'],['eb-rootmother','Boss: Rootmother'],['eb-emberhorn','Boss: Emberhorn'],['eb-phase','Boss objective: repeat the bells'],['eb-party','A party of three'],['eb-lobby','The lobby'],['eb-lobby-above','The lobby from above'],['eb-title','Title screen'],['eb-skills','Skill tree'],['eb-forge','Weapon forge'],['eb-journal','Daily quests'],['eb-phone','Phone controls']]},
+{id:'svz',name:'Sheriff vs Zombies',kind:'Co-op wave shooter',place:139516463297946,
+ hook:'Team up as sheriffs and survive 15 waves of zombies, mini bosses and a final boss on four themed maps.',
+ built:['9 classes, each with a special ability and an ultimate','4 final bosses with cutscenes','Party system with Easy, Normal, Hoard and Endless modes','Perks between waves, revives and spectating','Gun skins, season pass, daily spin and login streak'],
+ pics:[['svz-colosseum-select','Choosing the Colosseum map'],['svz-horde','A wave in Zombie Forest'],['svz-kingdom-castle','Zombie Kingdom castle']]},
+{id:'vs',name:'Villain Survival',kind:'Horror, one villain against everyone',place:115895326175758,
+ hook:'One player is the villain. Everyone else has to survive the night, find the potions and escape the city.',
+ built:['3 villains with their own move sets, and 7 survivors','A computer villain and survivor bots, so rooms are never empty','2 maps with hiding spots, traps and skill checks','Carrying, rescues and containment pods','Skill tree, game passes and saved progress'],
+ pics:[['vs-villains','The three villains'],['vs-survivors','The seven survivors'],['vs-hollowpines','Hollow Pines at night']]},
+{id:'htc',name:'How To Code',kind:'Learning game',place:137398017185004,
+ hook:'Type real Luau code on the left and watch your game build itself on the right, with a robot coach to help.',
+ built:["Runs each player's own code safely inside the game",'Beginner to advanced lessons, checked step by step','8-player quiz with private rooms and a weekly leaderboard','Stickers, daily rewards and progress saved for every lesson'],
+ pics:[['htc-pizza-lesson','A pizza factory lesson'],['htc-boss-lesson','Coding a boss fight'],['htc-home','Home menu']]},
+{id:'titc',name:'Type It to Cross It',kind:'Word building game',place:75741322702312,
+ hook:'Type any word and it builds itself brick by brick. A bridge gets you across. A dragon carries you over.',
+ built:['Turns typed words into builds, with filtering and star ratings','4 worlds, including monster battles and chase courses','1v1 and 2v2 duels, with bots for empty slots','Word collection, coin shop, daily quests and badges'],
+ pics:[['titc-dragon','Riding a typed dragon over lava'],['titc-robot-vs-kraken','Monster battle: robot against kraken'],['titc-wall','A typed wall stops the boulder']]},
+{id:'slime',name:'Slimecast',kind:'Unity, pixel-art action for Android',px:1,
+ hook:'Play a small slime wizard. Dive into dungeons, bring home the loot and sell it at your own market stall. Made for the UMPSA x Huawei 2026 competition.',
+ built:['7 slime forms, each with its own attack and upgrades','Dungeon rooms in random order, ending in a two-phase boss','A market where prices rise and fall','2-player online co-op with room codes','Touch controls that players can move and resize'],
+ pics:[['slime-coop','Online co-op on a phone'],['slime-room.png','A dungeon room'],['slime-training.png','Training grounds'],['slime-logo.png','Logo'],['slime-hub.png','The Sewer, your home base'],['slime-stall.png','Your market stall'],['slime-market','Market prices'],['slime-enemies.png','Enemies'],['slime-hats.png','Hats you can craft'],['slime-statue.png','Upgrade statue'],['slime-home','Slime Home'],['slime-controls.png','Touch controls']]}
+];
+const $=s=>document.getElementById(s),isV=p=>p.endsWith('.mp4');
+const src=p=>isV(p)?''+p.replace('.mp4','-poster.jpg'):''+(p.includes('.')?p:p+'.jpg');
+$('index').innerHTML=GAMES.map(g=>`<a href="#${g.id}"><img src="${g.id}-icon.jpg" alt="" width="44" height="44">${g.name}</a>`).join('');
+$('list').innerHTML=GAMES.map((g,i)=>`<article class="game" id="${g.id}"><div><h3>${g.name}</h3><p class="kind">${g.kind}</p><p>${g.hook}</p><ul>${g.built.map(b=>`<li>${b}</li>`).join('')}</ul><div class="row">${g.place?`<a class="btn r" href="https://www.roblox.com/games/${g.place}" target="_blank" rel="noopener">Play on Roblox</a>`:''}${g.pics.length>3?`<button class="btn" data-g="${i}" data-p="0">See all ${g.pics.length} ${g.pics.some(p=>isV(p[0]))?'pictures and clips':'pictures'}</button>`:''}</div></div><div class="pics">${g.pics.slice(0,3).map((p,j)=>isV(p[0])?`<div class="clip"><video muted loop playsinline preload="none" poster="${src(p[0])}" data-v="${p[0]}" aria-label="${p[1]}"></video><button class="pause" type="button" data-t>Play video</button></div>`:`<button data-g="${i}" data-p="${j}" aria-label="Open: ${p[1]}"><img src="${src(p[0])}" alt="${p[1]}" loading="lazy"${g.px?' class="px"':''}></button>`).join('')}</div></article>`).join('');
+for(const [t,u] of Object.entries(LINKS))if(u){const a=document.createElement('a');a.href=u;a.textContent=t;a.target='_blank';a.rel='noopener';$('ways').append(a)}
+
+let G=0,P=0;const V=$('view');
+const draw=()=>{const g=GAMES[G],[p,c]=g.pics[P];$('v-name').textContent=g.name;$('v-n').textContent=`${P+1} of ${g.pics.length}`;$('v-c').textContent=c;
+ const e=document.createElement(isV(p)?'video':'img');if(isV(p)){e.controls=true;e.playsInline=true;e.poster=src(p);e.src=''+p;e.setAttribute('aria-label',c)}else{e.src=src(p);e.alt=c;if(g.px)e.className='px'}$('stage').replaceChildren(e)};
+const go=d=>{P=(P+d+GAMES[G].pics.length)%GAMES[G].pics.length;draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){G=+b.dataset.g;P=+b.dataset.p;draw();V.showModal()}});
+$('v-x').onclick=()=>V.close();$('v-p').onclick=()=>go(-1);$('v-f').onclick=()=>go(1);
+V.addEventListener('close',()=>$('stage').replaceChildren());
+V.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+const val=i=>$(i).value.trim();
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className='full'+(bad?' bad':'')};
+const mail=()=>{for(const [i,t] of [['f-name','Add your name first.'],['f-idea','Tell us a little about your idea first.']])if(!val(i)){say(t,1);$(i).focus();return null}
+ return{s:`${val('f-type')}: ${val('f-name')}`,b:`Hi Synergy Dev,\n\nName: ${val('f-name')}\nI need: ${val('f-type')}\nBudget: ${val('f-budget')||'Not sure yet'}\nWhen: ${val('f-date')||'Flexible'}\n\nMy idea:\n${val('f-idea')}\n`}};
+$('brief').addEventListener('submit',e=>{e.preventDefault();const m=mail();if(!m)return;window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(m.s)}&body=${encodeURIComponent(m.b)}`,'_blank','noopener');say('Gmail is opening in a new tab. Check the message, then press send.')});
+$('app').onclick=()=>{const m=mail();if(!m)return;location.href=`mailto:${MAIL}?subject=${encodeURIComponent(m.s)}&body=${encodeURIComponent(m.b)}`;say("If nothing opened, use Gmail or copy the message instead.")};
+$('copy').onclick=async()=>{const m=mail();if(!m)return;try{await navigator.clipboard.writeText(`To: ${MAIL}\nSubject: ${m.s}\n\n${m.b}`);say(`Copied. Paste it into an email to ${MAIL}.`)}catch{say(`Couldn't copy. Please write to ${MAIL} instead.`,1)}};
+// Motion. Everything here stays still for people who turn animations off.
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clip=document.querySelector('.clip video'),cb=document.querySelector('[data-t]');let byUser=false;
+const start=()=>{if(!clip.src)clip.src=clip.dataset.v;clip.play().catch(()=>{})};
+clip.onplay=()=>cb.textContent='Pause video';clip.onpause=()=>cb.textContent='Play video';
+cb.onclick=()=>{byUser=true;clip.paused?start():clip.pause()};
+if(!calm){const io=new IntersectionObserver(([e])=>{if(byUser)return;e.isIntersecting?start():clip.pause()},{threshold:.5});io.observe(clip)}
+
+if(!calm){const c=$('embers'),x=c.getContext('2d'),b=$('calm');let w=0,h=0,on=true,seen=true,id=0;
+ const size=()=>{const d=Math.min(devicePixelRatio,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};
+ const rs=new ResizeObserver(size);rs.observe(c);size();
+ const mk=()=>({x:Math.random(),y:Math.random(),s:2+Math.random()*4,v:.0006+Math.random()*.0014,p:Math.random()*7});
+ const E=Array.from({length:34},mk);let last=0;
+ const tick=t=>{const k=Math.min((t-last)/16.7,3);last=t;x.clearRect(0,0,w,h);
+  for(const e of E){e.y-=e.v*k;e.p+=.02*k;if(e.y<-.03){Object.assign(e,mk());e.y=1.03}
+   x.save();x.translate(e.x*w+Math.sin(e.p)*14,e.y*h);x.rotate(.7+Math.sin(e.p)*.4);x.globalAlpha=Math.min(1,e.y*2)*.95;x.fillStyle=e.s>4?'#ffb14a':'#ff6a3a';x.fillRect(-e.s*.4,-e.s*1.3,e.s*.8,e.s*2.6);x.restore()}
+  id=requestAnimationFrame(tick)};
+ const run=()=>{cancelAnimationFrame(id);if(on&&seen){last=performance.now();id=requestAnimationFrame(tick)}};
+ b.hidden=false;b.onclick=()=>{on=!on;b.textContent=on?'Pause motion':'Play motion';run()};
+ const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;run()});io.observe(c)}
+
+{const c=$('wall'),x=c.getContext('2d');let word='SYNERGY',B=[],t0=0,id=0,shown=false,W=0,H=0,S=8;
+ const plan=()=>{const d=Math.min(devicePixelRatio,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const o=document.createElement('canvas'),q=o.getContext('2d',{willReadFrequently:true}),R=15;o.height=R+4;q.font=`900 20px Archivo,Arial,sans-serif`;o.width=Math.ceil(q.measureText(word).width)+4+word.length;
+  q.font='900 20px Archivo,Arial,sans-serif';q.fillStyle='#000';let px=2;for(const l of word){q.fillText(l,px,R+1);px=Math.round(px+q.measureText(l).width+1)}
+  const D=q.getImageData(0,0,o.width,o.height).data;B=[];let a=1e9,z=0,lo=1e9,hi=0;
+  for(let r=0;r<o.height;r++)for(let k=0;k<o.width;k++)if(D[(r*o.width+k)*4+3]>120){B.push({k,r});a=Math.min(a,k);z=Math.max(z,k);lo=Math.min(lo,r);hi=Math.max(hi,r)}
+  S=Math.max(2,Math.floor(Math.min(W/(z-a+1),(H-6)/(hi-lo+1))*2)/2);
+  for(const b of B){b.x=(b.k-a)*S;b.y=H-4-(hi-b.r+1)*S;b.d=(hi-b.r)*70+(b.k-a)*9+Math.random()*90;b.c=(b.k*7+b.r*13)%11<2}};
+ const paint=now=>{x.clearRect(0,0,W,H);x.fillStyle='#0b0b0c';x.fillRect(0,H-4,W,4);let busy=false;
+  for(const b of B){const p=Math.min(1,Math.max(0,(now-t0-b.d)/420));if(p<1)busy=true;if(p<=0)continue;const y=b.y-(1-p*p)*(b.y+S*2),g=S>5?1:.5;
+   x.fillStyle=b.c?'#0b0b0c':'#fff';x.fillRect(b.x,y,S-g,S-g);if(S>5){x.fillStyle=b.c?'#333':'#d9d4d0';x.fillRect(b.x,y+S-g-S*.22,S-g,S*.22)}}
+  if(busy)id=requestAnimationFrame(paint)};
+ const build=()=>{cancelAnimationFrame(id);plan();if(calm){t0=-1e6;paint(0)}else{t0=performance.now();id=requestAnimationFrame(paint)}};
+ const still=()=>{cancelAnimationFrame(id);plan();t0=-1e6;paint(0)};
+ let lw=0;const rs=new ResizeObserver(()=>{if(c.clientWidth!==lw){lw=c.clientWidth;still()}});
+ document.fonts.load('900 20px Archivo').finally(()=>rs.observe(c));
+ const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!shown){shown=true;build();io.disconnect()}},{threshold:.4});io.observe(c);
+ $('t-f').addEventListener('submit',e=>{e.preventDefault();const v=$('t-w').value.trim().toUpperCase();if(!v){$('t-w').focus();return}word=v;c.setAttribute('aria-label',`The word ${v} built from bricks`);build()})}
+
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+}
+</script>
+</body>
+</html>
