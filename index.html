@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <meta property="og:title" content="Synergy Dev: Roblox games made for you">
 <meta property="og:description" content="A small game studio in Malaysia. See our games and tell us about yours.">
-<meta property="og:image" content="https://synergygamedev.github.io/eb-cover-party.jpg"><meta property="og:url" content="https://synergygamedev.github.io/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://synergygamedev.github.io/eb-heroes.jpg"><meta property="og:url" content="https://synergygamedev.github.io/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png" type="image/png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -42,12 +42,12 @@ button{cursor:pointer}
 .nav a.l{text-decoration:none;color:var(--mute);font-size:16px;padding:12px 0}.nav a.l:hover{color:#fff}
 .nav .btn{min-height:44px;padding:6px 18px;font-size:16px}
 
-.hero{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);background:var(--red);min-height:min(660px,calc(100svh - 150px))}
-.hero>div{padding:clamp(40px,5vw,76px) clamp(24px,4vw,64px) clamp(40px,5vw,76px) max(5vw,18px,calc((100vw - 1240px)/2));display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(38px,4.7vw,66px);font-weight:800}
+.hero{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);background:var(--red)}
+.hero>div{padding:clamp(28px,3vw,64px) clamp(24px,3vw,56px) clamp(28px,3vw,64px) max(5vw,18px,calc((100vw - 1240px)/2));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(36px,4.1vw,66px);font-weight:800}
 .hero p{font-size:clamp(17px,1.4vw,20px);margin:22px 0 32px;max-width:42ch}
-.hero figure{position:relative;overflow:hidden}
-.hero img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:28% 40%}
+.hero figure{position:relative;overflow:hidden;aspect-ratio:16/9;align-self:stretch;min-width:100%}
+.hero img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 40%}
 .hero figcaption{position:absolute;right:0;bottom:0;background:var(--black);padding:7px 14px;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 
@@ -125,7 +125,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 
 @media(max-width:1000px){.nav a.l{display:none}.index{grid-template-columns:repeat(3,minmax(0,1fr))}.index a:nth-child(3){border-right:0}.index a:nth-child(-n+3){border-bottom:1px solid var(--line)}
 .steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps li{padding-right:0}.serv dl div{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.serv dd+dd{grid-column:2}}
-@media(max-width:820px){.hero,.game,.about,.contact .in{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero figure{aspect-ratio:16/10;order:-1}.hero img{object-position:30% 50%}.hero>div{padding:32px 18px 40px}}
+@media(max-width:820px){.hero,.game,.about,.contact .in{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero figure{order:-1}.hero>div{padding:32px 18px 40px}}
 @media(max-width:560px){.index{grid-template-columns:repeat(2,minmax(0,1fr))}.index a{border-bottom:1px solid var(--line);border-right:1px solid var(--line)!important;padding:12px}.index a:nth-child(2n){border-right:0!important}
 .serv dl div{grid-template-columns:minmax(0,1fr)}.serv dd+dd{grid-column:1}form{grid-template-columns:minmax(0,1fr)}.hero .btn,form .btn{width:100%}.db .btn{padding:8px 14px}}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -150,7 +150,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .turn input{accent-color:var(--red);padding:0;border:0;background:none;width:min(280px,100%);min-height:44px}
 #mlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,72px)}
 #mlist figure{background:var(--black)}#mlist img{width:100%;aspect-ratio:1;object-fit:cover}
-#mlist figcaption{padding:14px 16px 18px;color:var(--mute);font-size:16px;line-height:1.4}#mlist figcaption b{display:block;color:var(--ink);font-size:18px}
+#mlist figcaption{padding:14px 16px 18px;color:var(--mute);font-size:16px;line-height:1.4}#mlist figcaption b{display:block;color:var(--ink);font-size:18px}.rm{display:block;margin-top:8px;color:var(--ink);font-weight:700}.pnote{padding-top:18px}.pnote p{color:var(--mute);max-width:70ch}
 .yours{background:var(--red);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:clamp(16px,2vw,26px);text-decoration:none}.yours b{font-size:clamp(22px,2.3vw,32px);font-stretch:112%;line-height:1.1}.yours:hover{background:#fff;color:var(--black)}
 @media(max-width:900px){#mlist{grid-template-columns:repeat(2,minmax(0,1fr))}#mlist figcaption{font-size:14px}#mlist figcaption b{font-size:16px}}
 .type{background:var(--red);padding-block:clamp(44px,6vw,80px)}
@@ -170,6 +170,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 @media(max-width:700px){#list{grid-template-columns:minmax(0,1fr)}.big .txt{grid-template-columns:minmax(0,1fr)}.small:nth-child(odd){margin-top:0}}
 @media(max-width:560px){.get ul{grid-template-columns:minmax(0,1fr)}.type .btn{width:auto!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}.hero figcaption{display:none}}
 </style>
 </head>
 <body>
@@ -186,7 +187,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 <p>Synergy Dev is a small game studio in Malaysia. Bring us an idea, or a game that needs work, and we'll build it with you up to release.</p>
 <div class="row"><a class="btn w" href="#contact">Tell us your idea</a><a class="btn" href="#games">See our games</a></div>
 </div>
-<figure><img src="eb-cover.jpg" alt="Painted art of the Emberblade hero holding a burning sword, facing a villain in a tall hat"><canvas id="embers" aria-hidden="true"></canvas><button class="pause" id="calm" type="button" hidden>Pause motion</button><figcaption>Emberblade, our action RPG</figcaption></figure>
+<figure><img src="eb-heroes.jpg" alt="Emberblade art: three heroes side by side, one winking, one grinning and one with white hair, with the Emberblade logo"><canvas id="embers" aria-hidden="true"></canvas><button class="pause" id="calm" type="button" hidden>Pause motion</button><figcaption>Emberblade, our action RPG</figcaption></figure>
 </header>
 <div class="index" id="index"></div>
 
@@ -202,9 +203,10 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 <ul><li><b>For 3D printing</b>Keychains, coasters, stands, name plates and gifts</li><li><b>For games</b>Trees, props and other items, ready for Roblox or Unity</li><li><b>What you get</b>STL, OBJ, FBX or BLEND, whichever you need</li></ul>
 <a class="btn r" href="#contact" data-need="A 3D model">Ask for a price</a></div>
 <figure class="turn"><canvas id="turn" role="img" aria-label="3D model of a red cat pen holder, turning around"></canvas>
-<figcaption><b>Cat pen holder</b><label for="t-r">Drag to turn it<input type="range" id="t-r" min="0" max="35" value="0"></label></figcaption></figure>
+<figcaption><b>Cat pen holder</b><span class="rm">RM60 to RM120</span><label for="t-r">Drag to turn it<input type="range" id="t-r" min="0" max="35" value="0"></label></figcaption></figure>
 </div>
-<div class="in" id="mlist"></div></section>
+<div class="in" id="mlist"></div>
+<div class="in pnote"><p>These are example prices for one 3D file. A simple shape costs less and lots of detail costs more. We tell you the exact price before we start.</p></div></section>
 
 <section class="band type" aria-labelledby="t-h"><div class="in">
 <div class="top"><div><h2 id="t-h">Type a word and watch it build</h2><p>This is the idea behind our game Type It to Cross It, made small enough for a web page.</p></div>
@@ -259,6 +261,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 <p class="t">Tools we use: Roblox Studio, Luau, Unity, C# and Blender.</p></div>
 <div>
 <details open><summary>How much does a game cost?</summary><p>It depends on the size. One system costs far less than a full multiplayer game. Send us the idea and we'll reply with a price before you commit to anything.</p></details>
+<details><summary>How much does a 3D model cost?</summary><p>Most small items are RM30 to RM120 for the file. <a href="#models">See the examples</a>. Characters and big detailed models cost more, so send us a picture and we'll give you a price.</p></details>
 <details><summary>How long does it take?</summary><p>A single system is quick, and a full game takes much longer. The dates are in your quote, and we'll tell you early if anything changes.</p></details>
 <details><summary>Can you work on a game I already have?</summary><p>Yes. We'll need edit access in Roblox Studio, and we'll look through the game first so the quote is realistic.</p></details>
 <details><summary>Who owns the finished game?</summary><p>You do. It goes on your Roblox account or group, and you get the full place file with the scripts.</p></details>
@@ -323,15 +326,15 @@ const GAMES=[
  built:['7 slime forms, each with its own attack and upgrades','Dungeon rooms in random order, ending in a two-phase boss','A market where prices rise and fall','2-player online co-op with room codes','Touch controls that players can move and resize'],
  pics:[['slime-coop','Online co-op on a phone'],['slime-room.png','A dungeon room'],['slime-training.png','Training grounds'],['slime-logo.png','Logo'],['slime-hub.png','The Sewer, your home base'],['slime-stall.png','Your market stall'],['slime-market','Market prices'],['slime-enemies.png','Enemies'],['slime-hats.png','Hats you can craft'],['slime-statue.png','Upgrade statue'],['slime-home','Slime Home'],['slime-controls.png','Touch controls']]}
 ];
-// 3D models: add a line here for each new one: [picture file, name, short description].
+// 3D models: add a line here for each new one: [picture file, name, short description, example price for the file].
 const MODELS=[
-['model-logo-keychain.webp','Logo keychain','Your logo, raised on a round tag'],
-['model-controller-keychain.webp','Controller keychain','Small gift for gamers'],
-['model-hibiscus-coaster.webp','Hibiscus coaster','Raised bunga raya, 94 mm wide'],
-['model-batik-coaster.webp','Batik coaster','Leaf and flower pattern'],
-['model-phone-stand.webp','Phone stand','One piece, with a cable slot'],
-['model-name-plate.webp','Desk name plate','Your name, title and logo'],
-['model-cartoon-tree.webp','Cartoon tree','Prop for a game']
+['model-logo-keychain.webp','Logo keychain','Your logo, raised on a round tag','RM30 to RM60'],
+['model-controller-keychain.webp','Controller keychain','Small gift for gamers','RM30 to RM60'],
+['model-hibiscus-coaster.webp','Hibiscus coaster','Raised bunga raya, 94 mm wide','RM50 to RM70'],
+['model-batik-coaster.webp','Batik coaster','Leaf and flower pattern','RM50 to RM70'],
+['model-phone-stand.webp','Phone stand','One piece, with a cable slot','RM60 to RM120'],
+['model-name-plate.webp','Desk name plate','Your name, title and logo','RM60 to RM120'],
+['model-cartoon-tree.webp','Cartoon tree','Prop for a game','RM40 to RM80']
 ];
 const $=s=>document.getElementById(s),isV=p=>p.endsWith('.mp4');
 const src=p=>isV(p)?''+p.replace('.mp4','-poster.jpg'):''+(p.includes('.')?p:p+'.jpg');
@@ -340,7 +343,7 @@ const play=g=>g.place?`<a class="btn r" href="https://www.roblox.com/games/${g.p
 const pic=(g,i,j)=>{const p=g.pics[j];return isV(p[0])?`<div class="clip"><video muted loop playsinline preload="none" poster="${src(p[0])}" data-v="${p[0]}" aria-label="${p[1]}"></video><button class="pause" type="button" data-t>Play video</button></div>`:`<button data-g="${i}" data-p="${j}" aria-label="Open: ${p[1]}"><img src="${src(p[0])}" alt="${p[1]}" loading="lazy"${g.px?' class="px"':''}></button>`};
 const list=g=>`<ul>${g.built.map(b=>`<li>${b}</li>`).join('')}</ul>`;
 $('list').innerHTML=GAMES.map((g,i)=>i?`<article class="small" id="${g.id}">${pic(g,i,0)}<h3>${g.name}</h3><p class="kind">${g.kind}</p><p>${g.hook}</p><details><summary>What's in it</summary>${list(g)}</details><div class="row">${play(g)}<button class="btn" data-g="${i}" data-p="0">${g.pics.length} pictures</button></div></article>`:`<article class="big" id="${g.id}">${pic(g,i,0)}<div class="txt"><div><h3>${g.name}</h3><p class="kind">${g.kind}</p><p class="hook">${g.hook}</p><div class="row">${play(g)}<button class="btn" data-g="0" data-p="1">See ${g.pics.length-1} pictures</button></div></div>${list(g)}</div></article>`).join('');
-$('mlist').innerHTML=MODELS.map(m=>`<figure><img src="${m[0]}" alt="3D model: ${m[1]}. ${m[2]}" loading="lazy"><figcaption><b>${m[1]}</b>${m[2]}</figcaption></figure>`).join('')+'<a class="yours" href="#contact" data-need="A 3D model"><b>Your idea next</b><span>Send us a drawing, logo or photo</span></a>';
+$('mlist').innerHTML=MODELS.map(m=>`<figure><img src="${m[0]}" alt="3D model: ${m[1]}. ${m[2]}" loading="lazy"><figcaption><b>${m[1]}</b>${m[2]}<span class="rm">${m[3]}</span></figcaption></figure>`).join('')+'<a class="yours" href="#contact" data-need="A 3D model"><b>Your idea next</b><span>Send us a drawing, logo or photo</span></a>';
 document.querySelectorAll('[data-need]').forEach(b=>b.addEventListener('click',()=>{$('f-type').value=b.dataset.need;$('f-type').dispatchEvent(new Event('change'))}));
 for(const [t,u] of Object.entries(LINKS))if(u){const a=document.createElement('a');a.href=u;a.textContent=t;a.target='_blank';a.rel='noopener';$('ways').append(a)}
 
